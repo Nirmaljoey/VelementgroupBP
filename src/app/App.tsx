@@ -976,22 +976,22 @@ export default function App() {
     <div className="size-full relative">
       {slides[currentSlide]}
 
-      {/* Navigation */}
-      <div className="fixed bottom-3 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-black/50 backdrop-blur-md px-6 py-3 rounded-full border border-white/20 z-50">
+      {/* Navigation - Bottom Right, Compact */}
+      <div className="fixed bottom-4 right-4 flex items-center gap-2 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 z-50">
         <button
           onClick={prevSlide}
-          className="text-white hover:text-purple-400 transition-colors p-2 hover:bg-white/10 rounded-full"
+          className="text-white hover:text-purple-400 transition-colors p-1.5 hover:bg-white/10 rounded-full"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
 
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-2 h-2 rounded-full transition-all ${index === currentSlide ? "bg-white w-8" : "bg-white/40 hover:bg-white/60"
+              className={`w-1.5 h-1.5 rounded-full transition-all ${index === currentSlide ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"
                 }`}
               aria-label={`Go to slide ${index + 1}`}
             />
@@ -1000,22 +1000,16 @@ export default function App() {
 
         <button
           onClick={nextSlide}
-          className="text-white hover:text-purple-400 transition-colors p-2 hover:bg-white/10 rounded-full"
+          className="text-white hover:text-purple-400 transition-colors p-1.5 hover:bg-white/10 rounded-full"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Slide Counter */}
-      <div className="fixed top-8 right-8 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-white">
+      {/* Slide Counter - Also moved to bottom-right, below navigation */}
+      <div className="fixed bottom-16 right-4 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 text-white text-sm z-50">
         {currentSlide + 1} / {slides.length}
-      </div>
-
-      {/* Keyboard Shortcuts Hint */}
-      <div className="fixed bottom-3 right-3 bg-black/30 backdrop-blur-md px-3 py-2 rounded-lg border border-white/10 text-white/60 text-xs">
-        <p>← → Navigate</p>
-        <p>Home/End First/Last</p>
       </div>
     </div>
   );
